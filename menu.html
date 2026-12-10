@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cardápio | Sabor da Terra</title>
+  <style>
+    /* ===== Variáveis e reset ===== */
+    :root {
+      --cor-primaria: #8b2e16;
+      --cor-secundaria: #e9a23b;
+      --cor-fundo: #fdf8f2;
+      --cor-texto: #3a2a20;
+      --cor-cartao: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background-color: var(--cor-fundo);
+      color: var(--cor-texto);
+      line-height: 1.6;
+    }
+
+    /* ===== Cabeçalho ===== */
+    header {
+      background-color: var(--cor-primaria);
+      color: #fff;
+      padding: 15px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo img {
+      width: 60px;
+      height: 60px;
+    }
+
+    .logo h1 {
+      font-family: Georgia, serif;
+      font-size: 1.8rem;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 6px 10px;
+      border-radius: 5px;
+      transition: background-color 0.3s;
+    }
+
+    nav a:hover,
+    nav a.ativo {
+      background-color: var(--cor-secundaria);
+      color: var(--cor-primaria);
+    }
+
+    /* ===== Banner ===== */
+    .banner {
+      text-align: center;
+      padding: 50px 20px 30px;
+    }
+
+    .banner h2 {
+      font-family: Georgia, serif;
+      font-size: 2.4rem;
+      color: var(--cor-primaria);
+    }
+
+    .banner p {
+      font-size: 1.1rem;
+      color: #6b5446;
+    }
+
+    /* ===== Seções do cardápio ===== */
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 20px 40px;
+    }
+
+    .secao-menu {
+      margin-bottom: 45px;
+    }
+
+    .secao-menu h3 {
+      font-family: Georgia, serif;
+      font-size: 1.8rem;
+      color: var(--cor-primaria);
+      border-bottom: 3px solid var(--cor-secundaria);
+      padding-bottom: 6px;
+      margin-bottom: 20px;
+    }
+
+    .lista-pratos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    /* ===== Cartão de prato ===== */
+    .prato {
+      background-color: var(--cor-cartao);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .prato:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .prato img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .info-prato {
+      padding: 15px 20px 20px;
+    }
+
+    .info-prato h4 {
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
+
+    .info-prato p {
+      font-size: 0.95rem;
+      color: #6b5446;
+      margin-bottom: 12px;
+    }
+
+    .preco {
+      display: inline-block;
+      background-color: var(--cor-secundaria);
+      color: var(--cor-primaria);
+      font-weight: bold;
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    /* ===== Rodapé ===== */
+    footer {
+      background-color: var(--cor-texto);
+      color: #f1e6da;
+      text-align: center;
+      padding: 30px 20px;
+    }
+
+    footer h4 {
+      color: var(--cor-secundaria);
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+    }
+
+    footer p {
+      margin: 4px 0;
+    }
+
+    footer .copyright {
+      margin-top: 15px;
+      font-size: 0.85rem;
+      color: #b8a596;
+    }
+
+    /* ===== Responsivo ===== */
+    @media (max-width: 600px) {
+      header {
+        justify-content: center;
+        padding: 15px;
+      }
+
+      nav ul {
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Cabeçalho ===== -->
+  <header>
+    <div class="logo">
+      <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23e9a23b'/><circle cx='50' cy='50' r='36' fill='%23fdf8f2'/><text x='50' y='64' font-size='40' text-anchor='middle' font-family='Georgia' font-weight='bold' fill='%238b2e16'>ST</text></svg>" alt="Logotipo do restaurante Sabor da Terra">
+      <h1>Sabor da Terra</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="menu.html" class="ativo">Cardápio</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== Banner ===== -->
+  <section class="banner">
+    <h2>Nosso Cardápio</h2>
+    <p>Pratos preparados com ingredientes frescos e muito carinho.</p>
+  </section>
+
+  <main>
+    <!-- ===== Entradas ===== -->
+    <section class="secao-menu" id="entradas">
+      <h3>Entradas</h3>
+      <div class="lista-pratos">
+        <article class="prato">
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 180'><rect width='300' height='180' fill='%23d9ead3'/><circle cx='150' cy='90' r='65' fill='%23fff'/><text x='150' y='115' font-size='70' text-anchor='middle'>🥗</text></svg>" alt="Salada Caprese">
+          <div class="info-prato">
+            <h4>Salada Caprese</h4>
+            <p>Tomate, mussarela de búfala e manjericão fresco, regados com azeite extravirgem.</p>
+            <span class="preco">R$ 32,00</span>
+          </div>
+        </article>
+        <article class="prato">
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 180'><rect width='300' height='180' fill='%23f6e0b5'/><circle cx='150' cy='90' r='65' fill='%23fff'/><text x='150' y='115' font-size='70' text-anchor='middle'>🥟</text></svg>" alt="Pastéis de Queijo">
+          <div class="info-prato">
+            <h4>Pastéis de Queijo</h4>
+            <p>Porção com 6 pasteizinhos crocantes recheados com queijo minas e orégano.</p>
+            <span class="preco">R$ 28,00</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Pratos principais ===== -->
+    <section class="secao-menu" id="principais">
+      <h3>Pratos Principais</h3>
+      <div class="lista-pratos">
+        <article class="prato">
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 180'><rect width='300' height='180' fill='%23f3c9b8'/><circle cx='150' cy='90' r='65' fill='%23fff'/><text x='150' y='115' font-size='70' text-anchor='middle'>🥩</text></svg>" alt="Picanha na Brasa">
+          <div class="info-prato">
+            <h4>Picanha na Brasa</h4>
+            <p>Picanha grelhada acompanhada de arroz, farofa da casa e vinagrete.</p>
+            <span class="preco">R$ 79,00</span>
+          </div>
+        </article>
+        <article class="prato">
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 180'><rect width='300' height='180' fill='%23fbe3a6'/><circle cx='150' cy='90' r='65' fill='%23fff'/><text x='150' y='115' font-size='70' text-anchor='middle'>🍝</text></svg>" alt="Espaguete ao Molho de Tomate">
+          <div class="info-prato">
+            <h4>Espaguete ao Sugo</h4>
+            <p>Massa artesanal com molho de tomate caseiro, manjericão e parmesão.</p>
+            <span class="preco">R$ 54,00</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Sobremesas ===== -->
+    <section class="secao-menu" id="sobremesas">
+      <h3>Sobremesas</h3>
+      <div class="lista-pratos">
+        <article class="prato">
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 180'><rect width='300' height='180' fill='%23e8d3c0'/><circle cx='150' cy='90' r='65' fill='%23fff'/><text x='150' y='115' font-size='70' text-anchor='middle'>🍮</text></svg>" alt="Pudim de Leite">
+          <div class="info-prato">
+            <h4>Pudim de Leite</h4>
+            <p>Pudim cremoso de leite condensado com calda de caramelo.</p>
+            <span class="preco">R$ 18,00</span>
+          </div>
+        </article>
+        <article class="prato">
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 180'><rect width='300' height='180' fill='%23d8c4e6'/><circle cx='150' cy='90' r='65' fill='%23fff'/><text x='150' y='115' font-size='70' text-anchor='middle'>🍫</text></svg>" alt="Petit Gâteau">
+          <div class="info-prato">
+            <h4>Petit Gâteau</h4>
+            <p>Bolinho de chocolate com recheio cremoso, servido com sorvete de baunilha.</p>
+            <span class="preco">R$ 26,00</span>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Rodapé ===== -->
+  <footer id="contato">
+    <h4>Restaurante Sabor da Terra</h4>
+    <p>📍 Rua das Flores, 123 – Centro – São Paulo/SP</p>
+    <p>📞 (11) 4002-8922 &nbsp;|&nbsp; ✉️ contato@sabordaterra.com.br</p>
+    <p>🕒 Terça a domingo, das 11h às 23h</p>
+    <p class="copyright">&copy; 2026 Sabor da Terra. Todos os direitos reservados.</p>
+  </footer>
+
+</body>
+</html>
